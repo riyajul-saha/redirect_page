@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gram Tarakki Foundation — We've Moved!</title>
+    <meta name="description" content="Gram Tarakki Foundation has moved to a new domain. Visit us at gramtarakkifoundation.org for the latest updates.">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --earth-green: #2C7A4B;
+            --earth-green-dark: #1E5A36;
+            --earth-green-light: #3A9D62;
+            --warm-terracotta: #D9733B;
+            --warm-terracotta-dark: #C0602D;
+            --soft-beige: #F6F2EC;
+            --dark-text: #1F2D2E;
+            --light-text: #5A6C6D;
+            --white: #FFFFFF;
+            --shadow: rgba(44, 122, 75, 0.1);
+            --shadow-lg: rgba(44, 122, 75, 0.18);
+            --card-bg: #FFFFFF;
+            --border-radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--soft-beige);
+            color: var(--dark-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ─── Animated Background ─── */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-pattern .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.06;
+            animation: floatCircle 20s ease-in-out infinite;
+        }
+
+        .bg-pattern .circle:nth-child(1) {
+            width: 500px; height: 500px;
+            background: var(--earth-green);
+            top: -120px; left: -100px;
+            animation-duration: 22s;
+        }
+
+        .bg-pattern .circle:nth-child(2) {
+            width: 350px; height: 350px;
+            background: var(--warm-terracotta);
+            bottom: -80px; right: -60px;
+            animation-duration: 18s;
+            animation-delay: -5s;
+        }
+
+        .bg-pattern .circle:nth-child(3) {
+            width: 200px; height: 200px;
+            background: var(--earth-green);
+            top: 50%; left: 70%;
+            animation-duration: 25s;
+            animation-delay: -10s;
+        }
+
+        .bg-pattern .circle:nth-child(4) {
+            width: 280px; height: 280px;
+            background: var(--warm-terracotta);
+            top: 20%; left: 10%;
+            animation-duration: 20s;
+            animation-delay: -3s;
+            opacity: 0.04;
+        }
+
+        .bg-pattern .circle:nth-child(5) {
+            width: 150px; height: 150px;
+            background: var(--earth-green-light);
+            bottom: 30%; right: 20%;
+            animation-duration: 16s;
+            animation-delay: -8s;
+            opacity: 0.05;
+        }
+
+        @keyframes floatCircle {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -40px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(15px, 35px) scale(1.03); }
+        }
+
+        /* ─── Decorative Leaf Shapes ─── */
+        .leaf {
+            position: fixed;
+            z-index: 0;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .leaf-1 {
+            top: 15%;
+            right: 8%;
+            width: 80px;
+            height: 120px;
+            background: var(--earth-green);
+            border-radius: 0 80% 0 80%;
+            transform: rotate(-30deg);
+            animation: leafSway 8s ease-in-out infinite;
+        }
+
+        .leaf-2 {
+            bottom: 20%;
+            left: 5%;
+            width: 60px;
+            height: 90px;
+            background: var(--earth-green-light);
+            border-radius: 80% 0 80% 0;
+            transform: rotate(15deg);
+            animation: leafSway 10s ease-in-out infinite reverse;
+        }
+
+        .leaf-3 {
+            top: 60%;
+            right: 3%;
+            width: 40px;
+            height: 60px;
+            background: var(--warm-terracotta);
+            border-radius: 0 70% 0 70%;
+            transform: rotate(45deg);
+            animation: leafSway 12s ease-in-out infinite;
+            animation-delay: -4s;
+        }
+
+        @keyframes leafSway {
+            0%, 100% { transform: rotate(-30deg) translateY(0); }
+            50% { transform: rotate(-25deg) translateY(-10px); }
+        }
+
+        /* ─── Main Card ─── */
+        .redirect-card {
+            position: relative;
+            z-index: 1;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 50px 44px;
+            max-width: 520px;
+            width: 92%;
+            text-align: center;
+            box-shadow:
+                0 4px 6px -1px var(--shadow),
+                0 20px 50px -12px var(--shadow-lg),
+                0 0 0 1px rgba(44, 122, 75, 0.04);
+            animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ─── Accent Bar ─── */
+        .redirect-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--earth-green), var(--warm-terracotta));
+            border-radius: 0 0 4px 4px;
+        }
+
+        /* ─── Logo ─── */
+        .logo-wrapper {
+            margin-bottom: 28px;
+            animation: logoEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+        }
+
+        @keyframes logoEntrance {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .logo-wrapper img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            border-radius: 20px;
+            filter: drop-shadow(0 4px 12px rgba(44, 122, 75, 0.12));
+            transition: var(--transition);
+        }
+
+        .logo-wrapper img:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 6px 16px rgba(44, 122, 75, 0.18));
+        }
+
+        /* ─── Badge ─── */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, rgba(44, 122, 75, 0.08), rgba(44, 122, 75, 0.04));
+            color: var(--earth-green);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 100px;
+            border: 1px solid rgba(44, 122, 75, 0.12);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+
+        .badge .dot {
+            width: 7px;
+            height: 7px;
+            background: var(--earth-green);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        /* ─── Heading ─── */
+        .heading {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--dark-text);
+            line-height: 1.25;
+            margin-bottom: 14px;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+        }
+
+        .heading span {
+            background: linear-gradient(135deg, var(--earth-green), var(--earth-green-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ─── Description ─── */
+        .description {
+            font-size: 1rem;
+            color: var(--light-text);
+            line-height: 1.65;
+            margin-bottom: 10px;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+        }
+
+        /* ─── Domain Change Visual ─── */
+        .domain-change {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, rgba(246, 242, 236, 0.8), rgba(44, 122, 75, 0.03));
+            border-radius: 14px;
+            border: 1px dashed rgba(44, 122, 75, 0.15);
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        .domain-old {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--light-text);
+            text-decoration: line-through;
+            text-decoration-color: var(--warm-terracotta);
+            text-decoration-thickness: 2px;
+            opacity: 0.65;
+        }
+
+        .domain-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--earth-green);
+            border-radius: 50%;
+            flex-shrink: 0;
+            animation: arrowBounce 2s ease-in-out infinite;
+        }
+
+        .domain-arrow svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--white);
+        }
+
+        @keyframes arrowBounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(4px); }
+        }
+
+        .domain-new {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--earth-green);
+        }
+
+        /* ─── CTA Button ─── */
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--earth-green), var(--earth-green-dark));
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 15px 36px;
+            border-radius: 14px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow:
+                0 4px 14px rgba(44, 122, 75, 0.3),
+                0 1px 3px rgba(44, 122, 75, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            margin-top: 6px;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.15),
+                transparent
+            );
+            transition: left 0.6s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow:
+                0 8px 25px rgba(44, 122, 75, 0.35),
+                0 3px 8px rgba(44, 122, 75, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            background: linear-gradient(135deg, var(--earth-green-light), var(--earth-green));
+        }
+
+        .cta-button:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow:
+                0 2px 8px rgba(44, 122, 75, 0.25),
+                inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* ─── Auto Redirect Notice ─── */
+        .auto-redirect {
+            margin-top: 22px;
+            font-size: 0.82rem;
+            color: var(--light-text);
+            opacity: 0.7;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+        }
+
+        .auto-redirect .countdown {
+            font-weight: 700;
+            color: var(--warm-terracotta);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ─── Progress Bar ─── */
+        .progress-bar {
+            margin-top: 16px;
+            width: 100%;
+            height: 4px;
+            background: rgba(44, 122, 75, 0.08);
+            border-radius: 100px;
+            overflow: hidden;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--earth-green), var(--warm-terracotta));
+            border-radius: 100px;
+            width: 0%;
+            animation: progressFill 15s linear forwards;
+            animation-delay: 1s;
+        }
+
+        @keyframes progressFill {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        /* ─── Footer ─── */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            padding: 18px;
+            z-index: 1;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.85s both;
+        }
+
+        .footer p {
+            font-size: 0.78rem;
+            color: var(--light-text);
+            opacity: 0.6;
+        }
+
+        .footer a {
+            color: var(--earth-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--warm-terracotta);
+        }
+
+        /* ─── Shared Animation ─── */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 540px) {
+            .redirect-card {
+                padding: 40px 28px;
+                border-radius: 20px;
+            }
+
+            .heading {
+                font-size: 1.5rem;
+            }
+
+            .description {
+                font-size: 0.92rem;
+            }
+
+            .domain-change {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .domain-arrow {
+                transform: rotate(90deg);
+            }
+
+            @keyframes arrowBounce {
+                0%, 100% { transform: rotate(90deg) translateX(0); }
+                50% { transform: rotate(90deg) translateX(4px); }
+            }
+
+            .cta-button {
+                width: 100%;
+                justify-content: center;
+                padding: 14px 28px;
+            }
+
+            .logo-wrapper img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .leaf { display: none; }
+        }
+
+        @media (max-width: 360px) {
+            .redirect-card {
+                padding: 32px 20px;
+            }
+
+            .heading {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-pattern">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- Decorative Leaves -->
+    <div class="leaf leaf-1"></div>
+    <div class="leaf leaf-2"></div>
+    <div class="leaf leaf-3"></div>
+
+    <!-- Main Card -->
+    <div class="redirect-card">
+        <!-- Logo -->
+        <div class="logo-wrapper">
+            <img src="/logo.png" alt="Gram Tarakki Foundation Logo" id="logo">
+        </div>
+
+        <!-- Badge -->
+        <div class="badge" id="status-badge">
+            <span class="dot"></span>
+            Domain Updated
+        </div>
+
+        <!-- Heading -->
+        <h1 class="heading" id="heading">
+            We've Moved to a<br><span>New Home!</span>
+        </h1>
+
+        <!-- Description -->
+        <p class="description" id="description">
+            Gram Tarakki Foundation has upgraded to a new domain for a better experience. Please update your bookmarks and visit our official website.
+        </p>
+
+        <!-- Domain Change Visual -->
+        <div class="domain-change" id="domain-change">
+            <span class="domain-old">gtfoundations.in</span>
+            <span class="domain-arrow">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12h14m-6-6l6 6-6 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+            </span>
+            <span class="domain-new">gramtarakkifoundation.org</span>
+        </div>
+
+        <!-- CTA Button -->
+        <a href="https://gramtarakkifoundation.org" class="cta-button" id="cta-button">
+            Visit Official Website
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14m-6-6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+        </a>
+
+        <!-- Auto Redirect Notice -->
+        <p class="auto-redirect" id="auto-redirect">
+            Auto-redirecting in <span class="countdown" id="countdown">15</span> seconds
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar" id="progress-bar">
+            <div class="fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <p>&copy; 2025 <a href="https://gramtarakkifoundation.org">Gram Tarakki Foundation</a>. All rights reserved.</p>
+    </footer>
+
+    <!-- Countdown & Redirect Script -->
+    <script>
+        (function () {
+            const REDIRECT_URL = 'https://gramtarakkifoundation.org';
+            const TOTAL_SECONDS = 15;
+            let remaining = TOTAL_SECONDS;
+
+            const countdownEl = document.getElementById('countdown');
+
+            const timer = setInterval(() => {
+                remaining--;
+                if (countdownEl) {
+                    countdownEl.textContent = remaining;
+                }
+                if (remaining <= 0) {
+                    clearInterval(timer);
+                    window.location.href = REDIRECT_URL;
+                }
+            }, 1000);
+        })();
+    </script>
+</body>
+</html>
