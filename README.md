@@ -111,4 +111,4 @@ waitress-serve --host=0.0.0.0 --port=5000 app:app
 
 ## 📜 License
 
-© 2025 Gram Tarakki Foundation. All rights reserved.
+© 2026 Gram Tarakki Foundation. All rights reserved.
